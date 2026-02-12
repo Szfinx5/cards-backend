@@ -10,8 +10,8 @@ const fetchData = async (endpoint: string) => {
   return response.json();
 };
 
-export const fetchCardsData = async (): Promise<Card[]> => {
-  return fetchData("cards.json");
+export const fetchCardsData = async (cardDatabase: Card[]): Promise<Card[]> => {
+  return cardDatabase;
 };
 
 export const fetchTemplateData = async (): Promise<Template[]> => {
