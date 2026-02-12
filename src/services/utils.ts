@@ -56,3 +56,65 @@ export const buildCardDetail = ({
     pages,
   };
 };
+
+export const validateCardData = ({
+  id,
+  title,
+  sizes,
+  basePrice,
+  pages,
+  templates,
+  existingCards,
+}: {
+  id: string;
+  title: string;
+  sizes: string[];
+  basePrice: number;
+  pages: { title: string; templateId: string }[];
+  templates: Template[];
+  existingCards: Card[];
+}): string[] => {
+  const errors: string[] = [];
+  const validSizes = ["sm", "md", "lg", "gt"];
+
+  // Basic field validations
+  if (!id) errors.push("Missing field: id");
+  if (existingCards.some((card) => card.id === id)) {
+    errors.push("Card with this ID already exists");
+  }
+  if (!title) errors.push("Missing field: title");
+  if (typeof basePrice !== "number")
+    errors.push("Field 'basePrice' is missing or not a number");
+
+  // Checking of the size field is an array and contains valid size IDs
+  if (!Array.isArray(sizes)) {
+    errors.push("Field 'sizes' must be an array");
+  } else {
+    const invalidSizes = sizes.filter((s: string) => !validSizes.includes(s));
+    if (invalidSizes.length > 0) {
+      errors.push(
+        `Invalid sizes: ${invalidSizes.join(", ")}. Allowed values are: ${validSizes.join(", ")}`,
+      );
+    }
+  }
+
+  // Validate pages and their templateIds
+  if (!Array.isArray(pages)) {
+    errors.push("Field 'pages' must be an array");
+  } else {
+    pages.forEach((page: any, idx: number) => {
+      if (!page.title) errors.push(`Page ${idx}: Missing field 'title'`);
+      if (!page.templateId)
+        errors.push(`Page ${idx}: Missing field 'templateId'`);
+      if (
+        page.templateId &&
+        !templates.some((t: any) => t.id === page.templateId)
+      ) {
+        errors.push(
+          `Page ${idx}: templateId '${page.templateId}' does not exist`,
+        );
+      }
+    });
+  }
+  return errors;
+};

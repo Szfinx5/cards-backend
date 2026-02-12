@@ -4,14 +4,22 @@ import {
   fetchSizeData,
   fetchTemplateData,
 } from "../services/api";
-import { buildCardDetail, transformToCardsList } from "../services/utils";
+import {
+  buildCardDetail,
+  transformToCardsList,
+  validateCardData,
+} from "../services/utils";
 import type { Card, Size, Template } from "../types";
+import mockData from "../__tests__/mockData.json";
+
+// In-memory cards database
+const cardDatabase: any[] = [...mockData.cards];
 
 // Return every cards
 export const getAllCards = async (req: Request, res: Response) => {
   try {
     const results = await Promise.allSettled([
-      fetchCardsData(),
+      fetchCardsData(cardDatabase),
       fetchTemplateData(),
     ]);
 
@@ -46,7 +54,7 @@ export const getCard = async (req: Request, res: Response) => {
 
   try {
     const results = await Promise.allSettled([
-      fetchCardsData(),
+      fetchCardsData(cardDatabase),
       fetchTemplateData(),
       fetchSizeData(),
     ]);
@@ -95,5 +103,89 @@ export const getCard = async (req: Request, res: Response) => {
     res
       .status(500)
       .json({ error: "Unexpected error occurred while fetching card data" });
+  }
+};
+
+export const addCard = async (req: Request, res: Response) => {
+  const { id, title, sizes, basePrice, pages } = req.body;
+
+  try {
+    const results = await Promise.allSettled([
+      fetchCardsData(cardDatabase),
+      fetchTemplateData(),
+    ]);
+
+    const fetchErrors = [];
+    if (results[0].status === "rejected") {
+      fetchErrors.push("Failed to fetch cards data");
+    }
+    if (results[1].status === "rejected") {
+      fetchErrors.push("Failed to fetch template data");
+    }
+
+    if (fetchErrors.length > 0) {
+      res.status(500).json({ error: fetchErrors.join("; ") });
+      return;
+    }
+
+    const existingCards = (results[0] as PromiseFulfilledResult<Card[]>).value;
+    const templateData = (results[1] as PromiseFulfilledResult<Template[]>)
+      .value;
+
+    const errors = validateCardData({
+      id,
+      title,
+      sizes,
+      basePrice,
+      pages,
+      templates: templateData,
+      existingCards,
+    });
+    if (errors.length > 0) {
+      res.status(400).json({ error: errors.join("; ") });
+      return;
+    }
+
+    const newCard = { id, title, sizes, basePrice, pages };
+    cardDatabase.push(newCard);
+
+    res
+      .status(201)
+      .json({ message: "New card added successfully", card: newCard });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ error: "Unexpected error occurred while adding a new card" });
+  }
+};
+
+export const deleteCard = async (req: Request, res: Response) => {
+  const { cardId } = req.params;
+  if (!cardId) {
+    res.status(404).json({ error: "Missing cardId parameter" });
+    return;
+  }
+
+  try {
+    const index = cardDatabase.findIndex((c) => c.id === cardId);
+    if (index === -1) {
+      res.status(404).json({ error: "Card not found" });
+      return;
+    }
+
+    const deleted = cardDatabase[index];
+    const updatedCards = cardDatabase.filter((c) => c.id !== cardId);
+
+    // Update the in-memory database
+    cardDatabase.length = 0;
+    cardDatabase.push(...updatedCards);
+
+    res
+      .status(200)
+      .json({ message: "Card deleted successfully", card: deleted });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ error: "Unexpected error occurred while deleting card" });
   }
 };
