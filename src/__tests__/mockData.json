@@ -51,7 +51,7 @@
     {
       "id": "card003",
       "title": "card 3 title",
-      "sizes": ["md", "lg"],
+      "sizes": [],
       "basePrice": 200,
       "pages": [
         {
@@ -75,37 +75,73 @@
   ],
   "templates": [
     {
-      "id": "template005",
+      "id": "template001",
+      "width": 300,
+      "height": 600,
+      "imageUrl": "/front-cover-portrait-1.jpg"
+    },
+    {
+      "id": "template002",
+      "width": 300,
+      "height": 600,
+      "imageUrl": ""
+    },
+    {
+      "id": "template003",
+      "width": 300,
+      "height": 600,
+      "imageUrl": ""
+    },
+    {
+      "id": "template004",
       "width": 300,
       "height": 600,
       "imageUrl": "/back-cover-portrait.jpg"
+    },
+    {
+      "id": "template005",
+      "width": 300,
+      "height": 600,
+      "imageUrl": "/front-cover-portrait-2.jpg"
+    },
+    {
+      "id": "template006",
+      "width": 600,
+      "height": 300,
+      "imageUrl": "/front-cover-landscape.jpg"
     },
     {
       "id": "template007",
       "width": 600,
       "height": 300,
       "imageUrl": ""
+    },
+    {
+      "id": "template008",
+      "width": 600,
+      "height": 300,
+      "imageUrl": "/back-cover-landscape.jpg"
     }
   ],
   "sizes": [
     {
       "id": "sm",
-      "title": "Small_test",
+      "title": "Small",
       "priceMultiplier": 0.8
     },
     {
       "id": "md",
-      "title": "Medium_test",
+      "title": "Medium",
       "priceMultiplier": 1
     },
     {
       "id": "lg",
-      "title": "Large_test",
+      "title": "Large",
       "priceMultiplier": 1.4
     },
     {
       "id": "gt",
-      "title": "Giant_test",
+      "title": "Giant",
       "priceMultiplier": 2
     }
   ]
