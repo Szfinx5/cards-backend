@@ -2,59 +2,146 @@
   "cards": [
     {
       "id": "card001",
-      "title": "test card 1 title",
-      "sizes": ["sm", "gt"],
-      "basePrice": 100,
-      "pages": [{ "templateId": "template005", "title": "Front Cover" }]
+      "title": "card 1 title",
+      "sizes": ["sm", "md", "gt"],
+      "basePrice": 200,
+      "pages": [
+        {
+          "title": "Front Cover",
+          "templateId": "template001"
+        },
+        {
+          "title": "Inside Left",
+          "templateId": "template002"
+        },
+        {
+          "title": "Inside Right",
+          "templateId": "template003"
+        },
+        {
+          "title": "Back Cover",
+          "templateId": "template004"
+        }
+      ]
     },
     {
       "id": "card002",
-      "title": "test card 2 title",
-      "sizes": ["sm", "md"],
+      "title": "card 2 title",
+      "sizes": ["md"],
       "basePrice": 200,
-      "pages": [{ "templateId": "template007", "title": "Inside Page" }]
+      "pages": [
+        {
+          "title": "Front Cover",
+          "templateId": "template005"
+        },
+        {
+          "title": "Inside Left",
+          "templateId": "template002"
+        },
+        {
+          "title": "Inside Right",
+          "templateId": "template003"
+        },
+        {
+          "title": "Back Cover",
+          "templateId": "template004"
+        }
+      ]
     },
     {
       "id": "card003",
-      "title": "test card 3 title",
+      "title": "card 3 title",
       "sizes": [],
-      "basePrice": 100,
-      "pages": [{ "templateId": "template005", "title": "Front Cover" }]
+      "basePrice": 200,
+      "pages": [
+        {
+          "title": "Front Cover",
+          "templateId": "template006"
+        },
+        {
+          "title": "Inside Top",
+          "templateId": "template007"
+        },
+        {
+          "title": "Inside Bottom",
+          "templateId": "template007"
+        },
+        {
+          "title": "Back Cover",
+          "templateId": "template008"
+        }
+      ]
     }
   ],
   "templates": [
     {
-      "id": "template005",
+      "id": "template001",
+      "width": 300,
+      "height": 600,
+      "imageUrl": "/front-cover-portrait-1.jpg"
+    },
+    {
+      "id": "template002",
+      "width": 300,
+      "height": 600,
+      "imageUrl": ""
+    },
+    {
+      "id": "template003",
+      "width": 300,
+      "height": 600,
+      "imageUrl": ""
+    },
+    {
+      "id": "template004",
       "width": 300,
       "height": 600,
       "imageUrl": "/back-cover-portrait.jpg"
+    },
+    {
+      "id": "template005",
+      "width": 300,
+      "height": 600,
+      "imageUrl": "/front-cover-portrait-2.jpg"
+    },
+    {
+      "id": "template006",
+      "width": 600,
+      "height": 300,
+      "imageUrl": "/front-cover-landscape.jpg"
     },
     {
       "id": "template007",
       "width": 600,
       "height": 300,
       "imageUrl": ""
+    },
+    {
+      "id": "template008",
+      "width": 600,
+      "height": 300,
+      "imageUrl": "/back-cover-landscape.jpg"
     }
   ],
   "sizes": [
     {
       "id": "sm",
-      "title": "Small_test",
+      "title": "Small",
       "priceMultiplier": 0.8
     },
     {
       "id": "md",
-      "title": "Medium_test",
+      "title": "Medium",
       "priceMultiplier": 1
     },
     {
       "id": "lg",
-      "title": "Large_test",
+      "title": "Large",
       "priceMultiplier": 1.4
     },
     {
       "id": "gt",
-      "title": "Giant_test",
+      "title": "Giant",
       "priceMultiplier": 2
     }
   ]
